@@ -1,20 +1,23 @@
-import Link from "next/link";
+"use client";
+
+import PostFeed from "@/components/PostFeed";
+import { motion } from "framer-motion";
 
 export default function Home() {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-between p-8">
-      <div>
-        <h2 className="text-2xl font-semibold text-center border p-4 font-mono rounded-md">
-          Starter Template
-        </h2>
+    <main className="min-h-screen bg-zinc-950">
+      <div className="max-w-lg mx-auto px-4 pt-20 pb-24">
+        <motion.div
+          initial={{ opacity: 0, y: -10 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="mb-6"
+        >
+          <h1 className="text-2xl font-bold text-zinc-100">Home</h1>
+          <p className="text-zinc-500 text-sm">See what everyone&apos;s sharing</p>
+        </motion.div>
+        
+        <PostFeed />
       </div>
-      <div>
-        <h1 className="text-6xl font-bold text-center">3, 2, 1... Go!</h1>
-        <h2 className="text-2xl text-center font-light text-gray-500 pt-4">
-          This page will be replaced with your app.
-        </h2>
-      </div>
-      
     </main>
   );
 }
